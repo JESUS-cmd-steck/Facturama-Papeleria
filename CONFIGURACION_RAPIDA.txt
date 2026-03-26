@@ -1,0 +1,61 @@
+📋 CHECKLIST DE CONFIGURACIÓN - FACTURAMA
+==========================================
+
+PASO 1: BASE DE DATOS
+[ ] Abrir phpMyAdmin en http://localhost/phpmyadmin
+[ ] Seleccionar base de datos 'papeleria'
+[ ] Ir a SQL → Copiar contenido de 'migrations_facturama.sql'
+[ ] Ejecutar el script SQL
+[ ] Verificar que se crearon las tablas sin errores
+
+PASO 2: OBTENER CREDENCIALES FACTURAMA
+[ ] Ir a https://www.facturama.mx
+[ ] Crear cuenta o iniciar sesión
+[ ] Ir a Configuración → API
+[ ] Copiar Usuario API (ej: tu_email@gmail.com)
+[ ] Copiar Contraseña API
+[ ] Copiar tu RFC (debe estar en tu empresa)
+[ ] Copiar tu Código Postal de expedición
+
+PASO 3: CONFIGURAR CREDENCIALES EN TU APP
+[ ] Abrir archivo: papeleria/config/facturama.php
+[ ] Reemplazar:
+    - API_USER = tu usuario de Facturama
+    - API_PASS = tu contraseña de Facturama
+    - RFC_EMPRESA = tu RFC (13 caracteres, sin guiones ni espacios)
+    - CP_EXPEDICION = tu código postal (5 dígitos)
+[ ] Guardar el archivo
+
+PASO 4: PRUEBA
+[ ] Abrir navegador en http://localhost/xampp/htdocs/papeleria
+[ ] Haz una compra de prueba
+[ ] Completa el carrito
+[ ] Haz clic en "Comprar"
+[ ] Verifica que aparezca el botón "📄 Generar Factura"
+[ ] Haz clic en el botón
+[ ] Completa el formulario de datos fiscales
+[ ] Haz clic en "Generar Factura"
+
+PASO 5: VERIFICACIÓN
+[ ] Debe aparecer mensaje: "✓ ¡Factura generada exitosamente!"
+[ ] Revisa tu correo (bandeja de entrada + spam)
+[ ] Abre la factura PDF que recibiste
+
+PASO 6: LISTO PARA PRODUCCIÓN
+[ ] Los datos se guardaron en la BD
+[ ] Las facturas se generan sin errores
+[ ] Los clientes reciben emails con facturas
+[ ] Haz más pruebas con diferentes tipos de productos
+
+⚠️ NOTAS IMPORTANTES:
+- El API_USER y API_PASS deben ser exactos (sin espacios)
+- El RFC debe tener exactamente 13 caracteres
+- El CP debe ser de 5 dígitos
+- Los primeros intentos pueden ir a pruebas (contacta a Facturama si no ves facturas)
+
+📞 SOPORTE:
+- Si hay errores, revisa FACTURAMA_SETUP.md (sección TROUBLESHOOTING)
+- Documentación: https://docs.facturama.mx
+- Panel: https://www.facturama.mx
+
+✅ Una vez completado este checklist, ¡los clientes pueden generar facturas!
